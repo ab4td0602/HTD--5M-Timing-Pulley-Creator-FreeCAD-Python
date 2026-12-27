@@ -1,7 +1,6 @@
- 
-# ==============================================================================
+ # ==============================================================================
 # File:    HTD_5M_Timing_Pulley_with_hub_no_flange.py
-# Version: v1.1
+# Version: v1.3
 # License: MIT License
 #
 # Copyright (c) 2026 ab4td0602
@@ -43,17 +42,17 @@ if doc is None:
 # ==============================================================================
 BORE_OPTIONS = [
     4.7625, 5.0, 6.0, 6.35, 7.9375, 8.0, 9.525, 10.0, 12.0, 12.7, 14.0,
-    15.0, 15.875, 16.0, 18.0, 19.0, 19.05, 20.0, 22.0, 22.225, 24.0, 25.0,
-    25.4, 28.0, 28.575, 30.0,
+    15.0, 15.875, 16.0, 17.0, 18.0, 19.0, 19.05, 20.0, 22.0, 22.225, 24.0,
+    25.0, 25.2, 25.4, 28.0, 28.575, 30.0,
 ]
 BORE_STYLE_OPTIONS = ["round", "d_shaft", "keyed"]
-TEETH_OPTIONS = list(range(12, 93))            # 12 through 60 teeth
-BELT_WIDTH_NOMINAL_OPTIONS = [9.0, 10.0, 15.0, 20.0, 25.0, 30.0]
+TEETH_OPTIONS = list(range(12, 93))            # 12 through 92 teeth
+BELT_WIDTH_NOMINAL_OPTIONS = [9.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0]
 
 DEFAULT_BORE = 14.0
 DEFAULT_BORE_STYLE = "keyed"
 DEFAULT_TEETH = 22
-DEFAULT_BELT_WIDTH_NOMINAL = 25.0
+DEFAULT_BELT_WIDTH_NOMINAL = 15.0
 
 IMPERIAL_LABELS_MM = {
     4.7625: '3/16"',
@@ -66,6 +65,18 @@ IMPERIAL_LABELS_MM = {
     22.225: '7/8"',
     25.4:   '1"',
     28.575: '1-1/8"',
+}
+
+BORE_APPLICATION_LABELS_MM = {
+    8.0:   "SFU1204 / BK10",
+    10.0:  "SFU1605 / BK12",
+    12.0:  "SFU2005 / BK15",
+    15.0:  "BK17",
+    17.0:  "SFU2505 / BK20",
+    19.0:  "NEMA 42 Metric",
+    19.05: "NEMA 42 Imperial",
+    20.0:  "SFU3205 / BK25",
+    25.0:  "SFU4005 / BK30",
 }
 
 # D-shaft flat offsets (mm from bore center); every entry must be < bore_dia / 2
@@ -84,6 +95,7 @@ D_SHAFT_FLAT_DIST_BY_BORE = {
     15.0:   6.5,
     15.875: 6.9,
     16.0:   7.0,
+    17.0:   7.4,
     18.0:   7.9,
     19.0:   8.3,
     19.05:  8.35,
@@ -92,6 +104,7 @@ D_SHAFT_FLAT_DIST_BY_BORE = {
     22.225: 9.75,
     24.0:   10.5,
     25.0:   11.0,
+    25.2:   11.05,
     25.4:   11.15,
     28.0:   12.3,
     28.575: 12.55,
@@ -102,25 +115,27 @@ D_SHAFT_FLAT_SIDE = "+x"           # "+x", "-x", "+y", or "-y"
 
 # Keyway specs (DIN 6885 / ANSI B17.1-style): (key_width_mm, hub_depth_t2_mm)
 KEYWAY_SPECS_BY_BORE = {
-    10.0:   (3.0,    1.4),
-    12.0:   (4.0,    1.8),
+    10.0:   (3.0,    1.4),   # 3x3 mm DIN 6885 key (SFU1605 / BK12)
+    12.0:   (4.0,    1.8),   # 4x4 mm DIN 6885 key (SFU2005 / BK15)
     12.7:   (3.175,  1.6),   # 1/8" key
     14.0:   (5.0,    2.3),
     15.0:   (5.0,    2.3),
     15.875: (4.7625, 2.4),   # 3/16" key (5/8" shaft)
     16.0:   (5.0,    2.3),
+    17.0:   (5.0,    2.3),   # 5x5 mm DIN 6885 key (SFU2505 / BK20)
     18.0:   (6.0,    3.5),
     19.0:   (6.0,    2.8),   # 6x6 mm DIN 6885 key (NEMA 42 metric shaft)
-    19.05:  (4.7625, 2.4),   # 3/16" ANSI B17.1 key (3/4" shaft)
-    20.0:   (6.0,    3.5),
-    22.0:   (6.0,    3.5),
+    19.05:  (4.7625, 2.4),   # 3/16" ANSI B17.1 key (NEMA 42 3/4" shaft)
+    20.0:   (6.0,    2.8),   # 6x6 mm DIN 6885 key (SFU3205 / BK25)
+    22.0:   (6.0,    2.8),
     22.225: (4.7625, 2.4),   # 3/16" ANSI B17.1 key (7/8" shaft)
-    24.0:   (8.0,    4.0),
-    25.0:   (8.0,    4.0),
+    24.0:   (8.0,    3.3),
+    25.0:   (8.0,    3.3),   # 8x7 mm DIN 6885 key (SFU4005 / BK30)
+    25.2:   (8.0,    3.3),   # 8x7 mm DIN 6885 key (25.2 mm shaft)
     25.4:   (6.35,   3.3),   # 1/4" ANSI B17.1 key (1" shaft)
-    28.0:   (8.0,    4.0),
+    28.0:   (8.0,    3.3),
     28.575: (6.35,   3.3),   # 1/4" ANSI B17.1 key (1-1/8" shaft)
-    30.0:   (8.0,    4.0),
+    30.0:   (8.0,    3.3),
 }
 KEYWAY_SIDE = "+x"                       # "+x", "-x", "+y", or "-y"
 KEYWAY_WIDTH_CLEARANCE_MM = 0.03         # Snug zero-backlash side fit (~0.0012" total)
@@ -128,23 +143,30 @@ KEYWAY_TOP_CLEARANCE_MM = 0.25           # Radial clearance over key top to prev
 KEYWAY_CORNER_RELIEF_RADIUS_MM = 0.45    # Tangent corner relief radius (0.0 to disable)
 
 # Hub geometry (flangeless, stacked directly on top of the belt track)
-HUB_HEIGHT = 12.0                  # Axial height of hub boss above Z_TEETH_END (mm)
+HUB_HEIGHT = 15.0                  # Axial height of hub boss above Z_TEETH_END (mm)
 HUB_WALL_TARGET_MM = 8.0           # Target radial wall thickness (mm)
 HUB_ROOT_MARGIN_MM = 0.0           # Keep hub radius <= r_root + margin when possible
+HUB_ALLOW_EXPAND_FOR_SCREW = True  # Expand hub OD past r_root (with 45-deg lip) for Allen depth
 
 # Belt axial clearance tolerance built into every pulley tooth-rim height
-BELT_WIDTH_TOLERANCE_MM = 1.2      # +1.2 mm axial clearance above nominal belt width
+BELT_WIDTH_TOLERANCE_MM = 0.8      # +0.8 mm axial clearance above nominal 5M belt width
 
-# Set-screw tiers by bore diameter: M5 for >= 14 mm, M4 for 12-13.9 mm, M3 < 12 mm
+# Set-screw tiers by bore diameter:
+#   < 10.0 mm  -> M3 (pilot 2.50 mm)
+#   10.0-13.99 -> M4 (pilot 3.30 mm)
+#   14.0-19.99 -> M5 (pilot 4.20 mm)
+#   >= 20.0 mm -> M6 (pilot 5.00 mm)
 # (max_bore_exclusive, label, major_mm, pilot_mm, min_wall_mm, outer_clearance_mm, edge_margin_mm)
 SET_SCREW_TIERS = (
-    (12.0,  "M3", 3.0, 2.50, 2.4, 1.2, 3.0),
+    (10.0,  "M3", 3.0, 2.50, 2.4, 1.2, 3.0),
     (14.0,  "M4", 4.0, 3.30, 3.0, 1.3, 3.5),
-    (999.0, "M5", 5.0, 4.20, 4.0, 1.5, 3.8),
+    (20.0,  "M5", 5.0, 4.20, 4.0, 1.5, 3.8),
+    (999.0, "M6", 6.0, 5.00, 5.0, 1.8, 4.5),
 )
 SET_SCREW_MODE = "auto"            # "auto", "on_key_or_flat", "opposed_180", "dual_90", "quad_90"
 SET_SCREW_ANGLES_DEG = (0.0, 90.0)
-SET_SCREW_OVER_KEY_MIN_WALL_MM = 6.5
+SET_SCREW_OVER_KEY_MIN_WALL_MM = 999.0  # Keep auto set-screw opposite key unless overridden
+SET_SCREW_DEPTH_MM = 6.0                # Target radial depth past inner datum (bore/flat/key)
 
 
 def get_set_screw_spec(bore_dia):
@@ -159,12 +181,12 @@ def get_set_screw_spec(bore_dia):
                 "edge_margin_mm": edge_margin,
             }
     return {
-        "label": "M5",
-        "major_mm": 5.0,
-        "pilot_mm": 4.20,
-        "min_wall_mm": 4.0,
-        "outer_clearance_mm": 1.5,
-        "edge_margin_mm": 3.8,
+        "label": "M6",
+        "major_mm": 6.0,
+        "pilot_mm": 5.00,
+        "min_wall_mm": 5.0,
+        "outer_clearance_mm": 1.8,
+        "edge_margin_mm": 4.5,
     }
 
 
@@ -173,9 +195,12 @@ ACTIVE_SET_SCREW = get_set_screw_spec(DEFAULT_BORE)
 
 def format_bore_label(bore_dia):
     frac = IMPERIAL_LABELS_MM.get(bore_dia)
-    if frac:
-        return f"{bore_dia:g} mm ({frac})"
-    return f"{bore_dia:g} mm"
+    app_note = BORE_APPLICATION_LABELS_MM.get(bore_dia)
+    ss_lbl = get_set_screw_spec(bore_dia)["label"]
+    base = f"{bore_dia:g} mm ({frac})" if frac else f"{bore_dia:g} mm"
+    if app_note:
+        return f"{base} [{app_note} | {ss_lbl}]"
+    return f"{base} [{ss_lbl}]"
 
 
 def get_d_shaft_flat_dist(bore_dia):
@@ -262,7 +287,7 @@ def select_from_list(title, prompt, options, default_value, format_item=str):
 
 BORE_DIA = select_from_list(
     title="HTD 5M Hubbed Pulley (No Flange) — Bore Selection",
-    prompt="Select bore diameter (metric or imperial, up to 30 mm):",
+    prompt="Select bore diameter (SFUxx, NEMA 42, metric, or imperial up to 30 mm):",
     options=BORE_OPTIONS,
     default_value=DEFAULT_BORE,
     format_item=format_bore_label,
@@ -289,7 +314,7 @@ BORE_STYLE = select_from_list(
 
 TEETH = select_from_list(
     title="HTD 5M Hubbed Pulley (No Flange) — Tooth Count",
-    prompt="Select number of teeth (12 to 60):",
+    prompt="Select number of teeth (12 to 92):",
     options=TEETH_OPTIONS,
     default_value=DEFAULT_TEETH,
     format_item=lambda z: f"{z} teeth",
@@ -308,7 +333,7 @@ BELT_WIDTH_NOMINAL = select_from_list(
 # ==============================================================================
 HTD_PITCH_MM = 5.0                 # 5M pitch = 5.00 mm
 HTD_OD_OFFSET = 1.143              # Standard 5M OD reduction from pitch diameter
-HTD_TOOTH_DEPTH = 2.06             # Radial tooth depth inside OD
+HTD_TOOTH_DEPTH = 1.93             # Radial tooth depth inside OD
 
 PITCH_DIA = TEETH * HTD_PITCH_MM / math.pi
 OUTER_DIA = PITCH_DIA - HTD_OD_OFFSET
@@ -325,6 +350,38 @@ SET_SCREW_Z = max(
     Z_HUB_START + ACTIVE_SET_SCREW["edge_margin_mm"],
     min(TOTAL_HEIGHT - ACTIVE_SET_SCREW["edge_margin_mm"], Z_HUB_START + HUB_HEIGHT * 0.5),
 )
+
+
+def get_screw_datum_radius(bore_dia, bore_style, angle_deg):
+    """Return inner radius from shaft center to the actual mating surface at angle_deg."""
+    r_bore = bore_dia * 0.5
+    ang_norm = angle_deg % 360.0
+
+    if bore_style == "keyed":
+        spec = get_keyway_spec(bore_dia)
+        key_ang = get_side_angle_deg(KEYWAY_SIDE) % 360.0
+        if spec is not None and abs(((ang_norm - key_ang + 180.0) % 360.0) - 180.0) < 1e-6:
+            _, key_t2 = spec
+            return r_bore + key_t2 + KEYWAY_TOP_CLEARANCE_MM
+        return r_bore
+
+    if bore_style == "d_shaft":
+        flat_ang = get_side_angle_deg(D_SHAFT_FLAT_SIDE) % 360.0
+        if abs(((ang_norm - flat_ang + 180.0) % 360.0) - 180.0) < 1e-6:
+            flat_dist = get_d_shaft_flat_dist(bore_dia)
+            return max(-r_bore + 0.15, min(r_bore - 0.15, flat_dist))
+        return r_bore
+
+    return r_bore
+
+
+def required_screw_wall_mm(ss_spec):
+    """Radial wall required from inner datum, capped at SET_SCREW_DEPTH_MM."""
+    req = max(
+        ss_spec["min_wall_mm"],
+        ss_spec["pilot_mm"] + ss_spec["outer_clearance_mm"],
+    )
+    return min(req, SET_SCREW_DEPTH_MM)
 
 
 def compute_set_screw_angles(bore_style, r_bore, r_hub):
@@ -362,72 +419,50 @@ def compute_set_screw_angles(bore_style, r_bore, r_hub):
 
 
 def compute_hub_radius(bore_dia, bore_style, r_root, ss_spec=ACTIVE_SET_SCREW):
-    """Compute hub outer radius: 8 mm wall target, capped at r_root, expanded for set screw."""
+    """Compute hub OD: 8 mm wall target, capped at r_root unless set screw needs depth."""
     r_bore = bore_dia * 0.5
-    key_ang = get_side_angle_deg(KEYWAY_SIDE)
     spec = get_keyway_spec(bore_dia) if bore_style == "keyed" else None
     key_t2_clr = (spec[1] + KEYWAY_TOP_CLEARANCE_MM) if spec is not None else 0.0
 
-    # Baseline 8 mm radial wall (account for keyway depth when keyed)
     r_target = r_bore + key_t2_clr + HUB_WALL_TARGET_MM
-
-    # Cap at tooth root radius so hub stays no wider than the tooth root
     r_root_cap = r_root + HUB_ROOT_MARGIN_MM
     r_hub = min(r_target, r_root_cap) if r_root_cap > r_bore else r_target
 
-    # Determine which angles will receive a set screw
+    if not HUB_ALLOW_EXPAND_FOR_SCREW:
+        return round(r_hub, 6)
+
+    req_wall = required_screw_wall_mm(ss_spec)
+
+    # Pass 1: initial angles against baseline hub
     set_angles = compute_set_screw_angles(bore_style, r_bore, r_hub)
-
-    # Minimum radial wall needed from inner bore/key face to hub OD for the Allen screw
-    req_screw_wall = max(
-        ss_spec["min_wall_mm"],
-        ss_spec["pilot_mm"] + ss_spec["outer_clearance_mm"],
-    )
-
     for ang in set_angles:
-        ang_norm = ang % 360.0
-        on_key = (
-            bore_style == "keyed"
-            and spec is not None
-            and abs(((ang_norm - key_ang + 180.0) % 360.0) - 180.0) < 1e-6
-        )
-        r_inner = r_bore + (key_t2_clr if on_key else 0.0)
-        r_needed_for_screw = r_inner + req_screw_wall
-        if r_hub < r_needed_for_screw:
-            r_hub = r_needed_for_screw
+        r_needed = get_screw_datum_radius(bore_dia, bore_style, ang) + req_wall
+        if r_needed > r_hub:
+            r_hub = r_needed
 
-    if r_hub > r_root_cap + 1e-6:
-        print(
-            f"  [hub note] Expanded hub OD ({2.0 * r_hub:.2f} mm) past tooth root "
-            f"({2.0 * r_root_cap:.2f} mm) to fit {ss_spec['label']} set screw."
-        )
+    # Pass 2: re-evaluate angles after expansion
+    set_angles_final = compute_set_screw_angles(bore_style, r_bore, r_hub)
+    for ang in set_angles_final:
+        r_needed = get_screw_datum_radius(bore_dia, bore_style, ang) + req_wall
+        if r_needed > r_hub:
+            r_hub = r_needed
 
-    return r_hub
+    return round(r_hub, 6)
 
 
 def validate_hub_and_set_screw_margins(bore_dia, bore_style, teeth, r_bore, r_hub, set_angles, ss_spec):
-    """Validate hub wall thickness, set-screw pilot engagement, and axial hub margins."""
-    key_ang = get_side_angle_deg(KEYWAY_SIDE)
-    spec = get_keyway_spec(bore_dia) if bore_style == "keyed" else None
+    """Validate hub wall thickness from the actual bore/key/D-flat datum and axial margins."""
+    req_wall = required_screw_wall_mm(ss_spec)
 
     for ang in set_angles:
         ang_norm = ang % 360.0
-        r_inner = r_bore
-        if bore_style == "keyed" and spec is not None and abs(((ang_norm - key_ang + 180.0) % 360.0) - 180.0) < 1e-6:
-            _, key_t2 = spec
-            r_inner = r_bore + key_t2 + KEYWAY_TOP_CLEARANCE_MM
-
+        r_inner = get_screw_datum_radius(bore_dia, bore_style, ang_norm)
         wall_in_hub = r_hub - r_inner
-        if wall_in_hub < ss_spec["min_wall_mm"]:
+        if wall_in_hub < (req_wall - 1e-6):
             raise ValueError(
                 f"Insufficient hub wall at {ang_norm:g} deg for {teeth}T / {format_bore_label(bore_dia)} "
-                f"({bore_style}, {ss_spec['label']}): {wall_in_hub:.2f} mm < required {ss_spec['min_wall_mm']:.2f} mm."
-            )
-        if wall_in_hub < ss_spec["pilot_mm"] + ss_spec["outer_clearance_mm"]:
-            raise ValueError(
-                f"{ss_spec['label']} set screw breaches hub OD at {ang_norm:g} deg for {teeth}T / "
-                f"{format_bore_label(bore_dia)}: hub wall {wall_in_hub:.2f} mm < pilot ({ss_spec['pilot_mm']:.2f} mm) + "
-                f"outer clearance ({ss_spec['outer_clearance_mm']:.2f} mm)."
+                f"({bore_style}, {ss_spec['label']}): {wall_in_hub:.2f} mm < required {req_wall:.2f} mm "
+                f"(datum r={r_inner:.2f} mm, hub r={r_hub:.2f} mm)."
             )
 
     if HUB_HEIGHT < (2.0 * ss_spec["edge_margin_mm"]):
@@ -528,10 +563,10 @@ def make_htd_groove_cutter(step_angle_deg, z_min, z_max, r_outer, r_root):
     r_valley = 0.5 * (r_outer + r_root)
 
     pitch_arc = 2.0 * math.pi * r_valley / TEETH
-    r_u = min(1.55, max(0.75, 0.36 * pitch_arc))
+    r_u = min(1.60, max(0.85, 0.36 * pitch_arc))
 
     r_arc_center = r_root + r_u * 0.65
-    r_out = r_outer + 0.6
+    r_out = r_outer + 0.5
 
     ang_span_out = min(0.45 * math.radians(step_angle_deg), (1.35 * r_u) / max(r_valley, 1.0))
     ang_span_in = min(0.35 * math.radians(step_angle_deg), r_u / max(r_arc_center, 1.0))
@@ -546,7 +581,7 @@ def make_htd_groove_cutter(step_angle_deg, z_min, z_max, r_outer, r_root):
     p_in_l = App.Vector(r_arc_center * math.cos(a_in_l), r_arc_center * math.sin(a_in_l), 0.0)
     p_in_r = App.Vector(r_arc_center * math.cos(a_in_r), r_arc_center * math.sin(a_in_r), 0.0)
 
-    r_u_deep = max(1.0, r_arc_center - r_u * 0.65)
+    r_u_deep = max(0.9, r_arc_center - r_u * 0.65)
     p_u_bot = App.Vector(r_u_deep * math.cos(ang_valley), r_u_deep * math.sin(ang_valley), 0.0)
 
     p_flank_l = App.Vector(
@@ -571,9 +606,21 @@ def make_htd_groove_cutter(step_angle_deg, z_min, z_max, r_outer, r_root):
     return prism
 
 
-def make_hub_solid(r_hub, z_start, hub_height):
-    """Build a straight cylindrical hub boss stacked on top of the belt track."""
-    return Part.makeCylinder(r_hub, hub_height, App.Vector(0.0, 0.0, z_start))
+def make_hub_solid(r_hub, r_od, z_start, hub_height):
+    """
+    Build hub boss stacked on top of the belt track.
+    - Normal case (r_hub <= r_od): plain straight cylinder.
+    - Oversized hub (r_hub > r_od): 45-degree printable transition cone from r_od to r_hub,
+      then straight cylinder of length hub_height.
+    """
+    if r_hub > r_od + 1e-4:
+        ramp_h = r_hub - r_od  # 1:1 radial:axial = exact 45-degree slope
+        ramp = Part.makeCone(r_od, r_hub, ramp_h, App.Vector(0.0, 0.0, z_start))
+        boss = Part.makeCylinder(r_hub, hub_height, App.Vector(0.0, 0.0, z_start + ramp_h))
+        return ramp.fuse(boss), ramp_h
+
+    boss = Part.makeCylinder(r_hub, hub_height, App.Vector(0.0, 0.0, z_start))
+    return boss, 0.0
 
 
 def build_htd_5m_hub_no_flange_pulley():
@@ -600,12 +647,26 @@ def build_htd_5m_hub_no_flange_pulley():
     )
 
     tooth_rim = Part.makeCylinder(r_od, BELT_WIDTH, App.Vector(0.0, 0.0, Z_TEETH_START))
-    hub_boss = make_hub_solid(
+    hub_boss, ramp_h = make_hub_solid(
         r_hub=r_hub,
+        r_od=r_od,
         z_start=Z_HUB_START,
         hub_height=HUB_HEIGHT,
     )
     body = tooth_rim.fuse(hub_boss)
+
+    if ramp_h > 0.0:
+        print(
+            f"  [hub note] Hub OD ({2.0 * r_hub:.2f} mm) > Pulley OD ({2.0 * r_od:.2f} mm): "
+            f"added 45-deg printable ramp (h={ramp_h:.2f} mm)."
+        )
+
+    z_hub_cyl_start = Z_HUB_START + ramp_h
+    total_h = z_hub_cyl_start + HUB_HEIGHT
+    set_screw_z = max(
+        z_hub_cyl_start + ACTIVE_SET_SCREW["edge_margin_mm"],
+        min(total_h - ACTIVE_SET_SCREW["edge_margin_mm"], z_hub_cyl_start + HUB_HEIGHT * 0.5),
+    )
 
     cuts = []
     step_deg = 360.0 / TEETH
@@ -625,7 +686,7 @@ def build_htd_5m_hub_no_flange_pulley():
         make_bore_cutter(
             bore_dia=BORE_DIA,
             z_min=-1.0,
-            z_max=TOTAL_HEIGHT + 1.0,
+            z_max=total_h + 1.0,
             bore_style=BORE_STYLE,
             flat_dist=ACTIVE_FLAT_DIST,
             flat_side=D_SHAFT_FLAT_SIDE,
@@ -639,7 +700,7 @@ def build_htd_5m_hub_no_flange_pulley():
     for ang_deg in set_angles:
         ss = Part.makeCylinder(SET_SCREW_DIA * 0.5, radial_len)
         ss.rotate(App.Vector(0.0, 0.0, 0.0), App.Vector(0.0, 1.0, 0.0), 90.0)
-        ss.translate(App.Vector(r_inner_start, 0.0, SET_SCREW_Z))
+        ss.translate(App.Vector(r_inner_start, 0.0, set_screw_z))
         ss.rotate(App.Vector(0.0, 0.0, 0.0), App.Vector(0.0, 0.0, 1.0), ang_deg)
         cuts.append(ss)
 
@@ -648,21 +709,27 @@ def build_htd_5m_hub_no_flange_pulley():
     bore_tag = f"{BORE_DIA:g}{style_tag}"
     width_tag = f"W{BELT_WIDTH_NOMINAL:g}p{BELT_WIDTH_TOLERANCE_MM:g}"
     name = f"Pulley_HTD5M_{TEETH}T_HubNoFlange_{width_tag}_{bore_tag}"
-    return upsert_feature(doc, name, shape, name)
+    obj = upsert_feature(doc, name, shape, name)
+    obj.addProperty("App::PropertyFloat", "HubRadiusMM", "Pulley", "Computed hub outer radius").HubRadiusMM = r_hub
+    obj.addProperty("App::PropertyFloat", "HubRampHeightMM", "Pulley", "45-deg hub transition height").HubRampHeightMM = ramp_h
+    obj.addProperty("App::PropertyFloat", "SetScrewZMM", "Pulley", "Set-screw Z axis height").SetScrewZMM = set_screw_z
+    return obj
 
 
 try:
     pulley_obj = build_htd_5m_hub_no_flange_pulley()
     bb = pulley_obj.Shape.BoundBox
-    r_hub_used = compute_hub_radius(BORE_DIA, BORE_STYLE, ROOT_DIA * 0.5, ACTIVE_SET_SCREW)
+    r_hub_used = pulley_obj.HubRadiusMM
+    ramp_h_used = pulley_obj.HubRampHeightMM
+    set_screw_z_used = pulley_obj.SetScrewZMM
     set_angles_used = compute_set_screw_angles(BORE_STYLE, BORE_DIA * 0.5, r_hub_used)
     print(
         f"[OK] {pulley_obj.Label}: X=[{bb.XMin:.2f},{bb.XMax:.2f}] "
         f"Y=[{bb.YMin:.2f},{bb.YMax:.2f}] Z=[{bb.ZMin:.2f},{bb.ZMax:.2f}] "
         f"Belt={BELT_WIDTH_NOMINAL:g}+{BELT_WIDTH_TOLERANCE_MM:g}={BELT_WIDTH:g}mm "
-        f"HubDia={2.0 * r_hub_used:.2f}mm HubH={HUB_HEIGHT:.1f}mm "
+        f"HubDia={2.0 * r_hub_used:.2f}mm RampH={ramp_h_used:.2f}mm HubH={HUB_HEIGHT:.1f}mm "
         f"Style={BORE_STYLE} Angles={set_angles_used} "
-        f"SetScrew={ACTIVE_SET_SCREW['label']} (pilot={SET_SCREW_DIA:.2f}mm) Z={SET_SCREW_Z:.2f}"
+        f"SetScrew={ACTIVE_SET_SCREW['label']} (pilot={SET_SCREW_DIA:.2f}mm) Z={set_screw_z_used:.2f}"
     )
     doc.recompute()
     print("[DONE] Script finished.")
